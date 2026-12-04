@@ -51,4 +51,4 @@ Every street awards up to **three bell medals**. Replay a street to collect them
 
 ## Questions
 
-More answers, such as ages, offline play and ads, are in the [FAQ on the home page](../#faq). Parents can read the [privacy policy](../privacy/).
+More answers, such as ages, internet and ads, are in the [FAQ on the home page](../#faq). Parents can read the [privacy policy](../privacy/).
