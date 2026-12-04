@@ -1,0 +1,20 @@
+<dialog id="lightbox" aria-label="Screenshot viewer">
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <img alt="">
+</dialog>
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  if (!box || !box.showModal) return;
+  var img = box.querySelector('img');
+  document.querySelectorAll('a[data-zoom]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      img.src = a.getAttribute('href');
+      img.alt = a.getAttribute('data-alt') || '';
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', function () { box.close(); });
+})();
+</script>

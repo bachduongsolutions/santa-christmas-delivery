@@ -1,0 +1,108 @@
+{{ define "main" }}
+<section class="hero" style="background-image:url('{{ "images/hero-bg.jpg" | relURL }}')">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <img class="hero-logo" src="{{ "images/logo.png" | relURL }}" alt="{{ site.Title }}" width="572" height="240">
+      <p class="lead">Fly the sleigh, climb chimneys and tiptoe past sleeping kids this Christmas!</p>
+      {{ partial "store-buttons.html" . }}
+      <p class="pills"><span>Free to play</span><span>No in-app purchases</span><span>For the whole family</span></p>
+    </div>
+    <img class="hero-art" src="{{ "images/hero.jpg" | relURL }}" alt="Santa and his three reindeer flying past a smiling moon" width="1920" height="938">
+  </div>
+</section>
+
+<section id="intro" class="wrap narrow center">
+  <h2>It's Christmas Eve and the whole village is asleep</h2>
+  <p class="big">Santa has a sleigh full of gifts, a team of cheerful reindeer and one big job: fill every stocking before sunrise, without waking a single child!</p>
+</section>
+
+<section id="play" class="wrap">
+  <h2 class="center">Every house is a little adventure in four parts</h2>
+  <div class="modes">
+    {{ range $i, $m := hugo.Data.modes }}
+    <article class="mode">
+      <a href="{{ (printf "images/%s" $m.image) | relURL }}" data-zoom data-alt="{{ $m.alt }}">
+        <img src="{{ (printf "images/%s" $m.image) | relURL }}" alt="{{ $m.alt }}" width="1280" height="720" loading="lazy">
+      </a>
+      <div>
+        <h3><span class="num">{{ add $i 1 }}</span> {{ $m.name }}</h3>
+        <p>{{ $m.text }}</p>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<section id="features" class="band">
+  <div class="wrap">
+    <h2 class="center">What's inside</h2>
+    <ul class="features">
+      {{ range hugo.Data.features }}
+      <li><strong>{{ .title }}</strong><span>{{ .text }}</span></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap split">
+  <a href="{{ "images/shot-level-map.jpg" | relURL }}" data-zoom data-alt="The level map with 20 streets">
+    <img src="{{ "images/shot-level-map.jpg" | relURL }}" alt="The level map with 20 streets" width="1280" height="720" loading="lazy">
+  </a>
+  <div>
+    <h2>20 streets around the world</h2>
+    <p>Deliver to a quiet village, the Alps, Paris, London, Prague, Quebec, San Francisco and more. Every street has its own sky, skyline and houses, and gets a little trickier as the night goes on.</p>
+    <p>A street is only finished when every gift is delivered, so there is no rush: just keep flying.</p>
+  </div>
+</section>
+
+<section class="wrap split flip">
+  <div>
+    <h2>Santa's Workshop</h2>
+    <p>Spend the golden bells you collect on upgrades: more hearts, a magnet that pulls gifts to the sleigh, a bigger sack and a shield that takes a hit for you.</p>
+    <p>Every bell you pick up is yours to keep, and you only spend it when you buy something.</p>
+  </div>
+  <a href="{{ "images/shot-workshop.jpg" | relURL }}" data-zoom data-alt="Santa's Workshop upgrades">
+    <img src="{{ "images/shot-workshop.jpg" | relURL }}" alt="Santa's Workshop upgrades" width="1280" height="720" loading="lazy">
+  </a>
+</section>
+
+<section id="screenshots" class="band">
+  <div class="wrap">
+    <h2 class="center">Screenshots</h2>
+    <div class="gallery">
+      {{ $shots := slice
+        (dict "f" "shot-main-menu.jpg" "a" "The main menu")
+        (dict "f" "shot-sleigh-flight.jpg" "a" "Flying the sleigh over the rooftops")
+        (dict "f" "shot-rooftop-run.jpg" "a" "Racing across the roof to the chimney")
+        (dict "f" "shot-chimney-climb.jpg" "a" "Climbing down the chimney")
+        (dict "f" "shot-sneak-in-room.jpg" "a" "Sneaking past the sleeping child")
+        (dict "f" "shot-level-map.jpg" "a" "The level map")
+        (dict "f" "shot-workshop.jpg" "a" "Santa's Workshop") }}
+      {{ range $shots }}
+      <a href="{{ (printf "images/%s" .f) | relURL }}" data-zoom data-alt="{{ .a }}">
+        <img src="{{ (printf "images/%s" .f) | relURL }}" alt="{{ .a }}" width="1280" height="720" loading="lazy">
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section id="parents" class="wrap narrow">
+  <h2 class="center">For parents</h2>
+  <ul class="checks">
+    <li><strong>Gentle fun.</strong> Cartoon obstacles only cost a heart. No blood, no scary scenes, no chat.</li>
+    <li><strong>No account, no purchases.</strong> Progress is saved on the device and golden bells are earned only by playing.</li>
+    <li><strong>Short ads.</strong> The game is free and shows an ad after a street and an optional video to replay a failed one. Ads are non-personalized.</li>
+    <li><strong>Parental gate.</strong> The only link that leaves the game, the privacy policy, sits behind a grown-up question.</li>
+    <li><strong>Works offline.</strong> Everything but the ads runs without an internet connection.</li>
+  </ul>
+  <p class="center">Read the full <a href="{{ "privacy/" | relURL }}">privacy policy</a>.</p>
+</section>
+
+<section class="cta band">
+  <div class="wrap center">
+    <h2>Hop in, grab the reins!</h2>
+    {{ partial "store-buttons.html" . }}
+  </div>
+</section>
+{{ end }}

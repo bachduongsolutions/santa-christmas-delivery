@@ -1,0 +1,35 @@
+# Santa's Christmas Delivery: game introduction site (Hugo). Build: `hugo --minify` inside this folder.
+# GitHub Pages (project site): the workflow in .github/workflows/hugo.yml sets the real baseURL.
+baseURL = "https://bachduongsolutions.github.io/santa-christmas-delivery/"
+locale = "en-US"
+title = "Santa's Christmas Delivery"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "Fly the sleigh, climb chimneys and tiptoe past sleeping kids this Christmas! A hand-inked 1930s cartoon adventure for the whole family."
+  studio = "PineTreeStudio"
+  contactEmail = "bachduongsolutions+santadelivery@gmail.com"
+  # fill these in when the store pages are live; while empty the buttons show "Coming soon"
+  googlePlayURL = ""
+  appStoreURL = ""
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[menus]
+  [[menus.main]]
+    name = "How to play"
+    url = "#play"
+    weight = 10
+  [[menus.main]]
+    name = "Features"
+    url = "#features"
+    weight = 20
+  [[menus.main]]
+    name = "Screenshots"
+    url = "#screenshots"
+    weight = 30
+  [[menus.main]]
+    name = "For parents"
+    url = "#parents"
+    weight = 40

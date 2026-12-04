@@ -1,0 +1,12 @@
+<div class="stores">
+  {{ with site.Params.googlePlayURL }}
+  <a class="btn primary" href="{{ . }}" rel="noopener">Get it on Google Play</a>
+  {{ else }}
+  <span class="btn primary soon" aria-disabled="true">Google Play <small>coming soon</small></span>
+  {{ end }}
+  {{ with site.Params.appStoreURL }}
+  <a class="btn" href="{{ . }}" rel="noopener">Download on the App Store</a>
+  {{ else }}
+  <span class="btn soon" aria-disabled="true">App Store <small>coming soon</small></span>
+  {{ end }}
+</div>

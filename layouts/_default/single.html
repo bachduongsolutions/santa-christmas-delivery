@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="doc wrap narrow">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  <p><a href="{{ "" | relURL }}">&larr; Back to the game</a></p>
+</article>
+{{ end }}
