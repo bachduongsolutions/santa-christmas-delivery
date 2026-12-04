@@ -1,6 +1,8 @@
 ---
 title: "Privacy Policy"
-description: "Privacy policy for Santa's Christmas Delivery by PineTreeStudio."
+description: "Privacy policy for Santa's Christmas Delivery by PineTreeStudio: what the game stores, how Unity Ads is used, and how children's privacy is handled."
+date: 2026-12-01
+lastmod: 2026-12-05
 ---
 
 Last updated: 5 December 2026

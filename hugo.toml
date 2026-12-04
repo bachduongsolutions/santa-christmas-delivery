@@ -4,10 +4,16 @@ baseURL = "https://bachduongsolutions.github.io/santa-christmas-delivery/"
 locale = "en-US"
 title = "Santa's Christmas Delivery"
 disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
 
 [params]
   description = "Fly the sleigh, climb chimneys and tiptoe past sleeping kids this Christmas! A hand-inked 1930s cartoon adventure for the whole family."
+  tagline = "Fly, climb, sneak, deliver!"
+  keywords = "Santa game, Christmas game, Santa Claus game, Christmas delivery game, sleigh game, kids Christmas game, family Christmas game, free Christmas game Android, holiday arcade game, chimney game, reindeer game"
   studio = "PineTreeStudio"
+  studioURL = "https://bachduongsolutions.github.io/"
+  datePublished = "2026-12-01"
+  androidMin = "Android 7.0 and up"
   contactEmail = "bachduongsolutions+santadelivery@gmail.com"
   # fill these in when the store pages are live; while empty the buttons show "Coming soon"
   googlePlayURL = ""
@@ -15,6 +21,10 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.5
 
 [menus]
   [[menus.main]]
@@ -33,3 +43,11 @@ disableKinds = ["taxonomy", "term", "RSS"]
     name = "For parents"
     url = "#parents"
     weight = 40
+  [[menus.main]]
+    name = "FAQ"
+    url = "#faq"
+    weight = 50
+  [[menus.main]]
+    name = "Guide"
+    url = "how-to-play/"
+    weight = 60

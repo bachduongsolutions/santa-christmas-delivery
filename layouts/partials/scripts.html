@@ -1,3 +1,89 @@
+<canvas id="snow" aria-hidden="true" data-base="{{ "images/snow/" | relURL }}"></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('snow');
+  if (!cv || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), base = cv.dataset.base, W = 0, H = 0, dpr = 1, flakes = [], imgs = {};
+  // painted flakes cut from the game's UI_ChristmasDecor atlas: [name, size layer]
+  var layers = [
+    { names: ['S0', 'S1', 'S2', 'Soft0'], size: [8, 14],  speed: [22, 38],  alpha: .5, wind: .5, share: .5 },
+    { names: ['M0', 'M1', 'M2', 'S0', 'S1'], size: [16, 26], speed: [38, 62], alpha: .6, wind: 1, share: .35 },
+    { names: ['L0', 'L1', 'Soft1'], size: [28, 42], speed: [60, 95], alpha: .6, wind: 1.6, share: .15 }
+  ];
+  var need = 0, loaded = 0;
+  layers.forEach(function (l) { l.names.forEach(function (n) {
+    if (imgs[n]) return; need++;
+    var im = new Image(); im.onload = im.onerror = function () { if (++loaded === need) start(); };
+    im.src = base + 'flake-' + n + '.webp'; imgs[n] = im;
+  }); });
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    var total = Math.round(Math.min(140, Math.max(40, W * H / 12000)));
+    flakes = [];
+    layers.forEach(function (l) {
+      for (var i = 0; i < Math.round(total * l.share); i++) {
+        var n = l.names[(Math.random() * l.names.length) | 0];
+        flakes.push({ l: l, img: imgs[n], x: rnd(0, W), y: rnd(0, H), s: rnd(l.size[0], l.size[1]),
+          v: rnd(l.speed[0], l.speed[1]), sw: rnd(8, 28), ph: rnd(0, 6.28), sp: rnd(-.8, .8), a: 0 });
+      }
+    });
+  }
+  var last = 0, gustAt = 4, gust = 0;
+  function frame(t) {
+    var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    gustAt -= dt; if (gustAt < -3) { gustAt = rnd(7, 13); }
+    gust = gustAt < 0 ? Math.sin((gustAt / -3) * Math.PI) * 60 : 0; // sideways push during a gust
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt; f.ph += dt * .9; f.a += f.sp * dt;
+      f.x += (-8 + gust * f.l.wind) * dt + Math.cos(f.ph) * f.sw * dt;
+      if (f.y > H + 60) { f.y = -60; f.x = rnd(0, W); }
+      if (f.x > W + 60) f.x = -60; else if (f.x < -60) f.x = W + 60;
+      if (!f.img.naturalWidth) continue;
+      var h = f.s, w = h * f.img.naturalWidth / f.img.naturalHeight;
+      ctx.globalAlpha = f.l.alpha;
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.a); ctx.drawImage(f.img, -w / 2, -h / 2, w, h); ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  function start() { resize(); window.addEventListener('resize', resize); requestAnimationFrame(frame); }
+})();
+</script>
+<script>
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // slow parallax on the hero backdrop
+  var hero = document.querySelector('.hero');
+  if (hero && !calm) {
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () { hero.style.backgroundPosition = 'center ' + (window.scrollY * -0.18) + 'px'; tick = false; });
+    }, { passive: true });
+  }
+  if (calm || !('IntersectionObserver' in window)) return;
+  var groups = [
+    ['#intro > *', ''], ['#play > h2', ''], ['.mode', ''], ['.features li', ''], ['#features h2', ''],
+    ['.split > a', 'left'], ['.split > div', 'right'], ['.split.flip > a', 'right'], ['.split.flip > div', 'left'],
+    ['#screenshots h2', ''], ['.gallery a', ''], ['#parents > h2', ''], ['.checks li', 'left'], ['#parents > p', ''], ['.cta h2', ''], ['.doc > h1', ''], ['.prose > *', '']
+  ];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal'); if (g[1]) el.classList.add(g[1]);
+      el.style.setProperty('--d', (i % 4) * 90 + 'ms');
+      io.observe(el);
+    });
+  });
+})();
+</script>
 <dialog id="lightbox" aria-label="Screenshot viewer">
   <button type="button" class="close" aria-label="Close">&times;</button>
   <img alt="">

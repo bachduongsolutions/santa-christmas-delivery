@@ -1,7 +1,16 @@
 {{ define "main" }}
 <article class="doc wrap narrow">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ "" | relURL }}">Home</a></li>
+      <li aria-current="page">{{ .LinkTitle }}</li>
+    </ol>
+  </nav>
   <h1>{{ .Title }}</h1>
   <div class="prose">{{ .Content }}</div>
-  <p><a href="{{ "" | relURL }}">&larr; Back to the game</a></p>
+  <p class="more">
+    {{ if ne .RelPermalink (relURL "how-to-play/") }}<a href="{{ "how-to-play/" | relURL }}">How to play</a>{{ end }}
+    <a href="{{ "" | relURL }}">&larr; Back to the game</a>
+  </p>
 </article>
 {{ end }}

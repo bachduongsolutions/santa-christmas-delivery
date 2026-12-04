@@ -1,12 +1,12 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="{{ "" | relURL }}" aria-label="{{ site.Title }}">
-      <img src="{{ "images/icon-192.png" | relURL }}" alt="" width="40" height="40">
+      <img src="{{ "images/icon-192.webp" | relURL }}" alt="" width="40" height="40">
       <span>{{ site.Title }}</span>
     </a>
     <nav aria-label="Main">
       {{ range site.Menus.main }}
-      <a href="{{ if hasPrefix .URL "#" }}{{ "" | relURL }}{{ .URL }}{{ else }}{{ .URL }}{{ end }}">{{ .Name }}</a>
+      <a href="{{ if hasPrefix .URL "#" }}{{ "" | relURL }}{{ .URL }}{{ else }}{{ .URL | relURL }}{{ end }}">{{ .Name }}</a>
       {{ end }}
     </nav>
   </div>

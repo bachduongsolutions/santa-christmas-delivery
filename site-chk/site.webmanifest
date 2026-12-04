@@ -1,0 +1,14 @@
+{
+  "name": "Santa's Christmas Delivery",
+  "short_name": "Santa Delivery",
+  "description": "Fly the sleigh, climb chimneys and tiptoe past sleeping kids this Christmas!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#282a36",
+  "theme_color": "#282a36",
+  "icons": [
+    { "src": "images/icon-192.webp", "sizes": "192x192", "type": "image/webp" },
+    { "src": "images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

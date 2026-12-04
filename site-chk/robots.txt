@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bachduongsolutions.github.io/santa-christmas-delivery/sitemap.xml

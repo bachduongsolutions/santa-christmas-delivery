@@ -1,13 +1,14 @@
 {{ define "main" }}
-<section class="hero" style="background-image:url('{{ "images/hero-bg.jpg" | relURL }}')">
+<section class="hero" style="background-image:url('{{ "images/hero-bg.webp" | relURL }}')">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <img class="hero-logo" src="{{ "images/logo.png" | relURL }}" alt="{{ site.Title }}" width="572" height="240">
+      <h1 class="hero-h1"><img class="hero-logo" src="{{ "images/logo.webp" | relURL }}" alt="{{ site.Title }}" width="572" height="240" fetchpriority="high" decoding="async"><span class="sr-only">: free Christmas game for the whole family</span></h1>
       <p class="lead">Fly the sleigh, climb chimneys and tiptoe past sleeping kids this Christmas!</p>
       {{ partial "store-buttons.html" . }}
       <p class="pills"><span>Free to play</span><span>No in-app purchases</span><span>For the whole family</span></p>
     </div>
-    <img class="hero-art" src="{{ "images/hero.jpg" | relURL }}" alt="Santa and his three reindeer flying past a smiling moon" width="1920" height="938">
+    <span class="shooting" aria-hidden="true"></span><span class="shooting two" aria-hidden="true"></span>
+    <img class="hero-art" src="{{ "images/hero.webp" | relURL }}" alt="Santa in his red sleigh pulled by three reindeer flying past a smiling moon in Santa's Christmas Delivery" width="1920" height="938" fetchpriority="high" decoding="async">
   </div>
 </section>
 
@@ -16,13 +17,19 @@
   <p class="big">Santa has a sleigh full of gifts, a team of cheerful reindeer and one big job: fill every stocking before sunrise, without waking a single child!</p>
 </section>
 
+<section id="about" class="wrap narrow">
+  <h2>A free Christmas game for the whole family</h2>
+  <p><strong>Santa's Christmas Delivery</strong> is a hand-inked 1930s cartoon adventure game for Android. Play as Santa Claus on Christmas Eve: fly the sleigh over snowy rooftops, run along the roof, slide down the chimney and sneak past sleeping kids to fill every Christmas stocking.</p>
+  <p>The game has <strong>20 snowy streets</strong> to deliver to, four kinds of gameplay in every house, a swing band soundtrack and charming sound effects. It is easy to learn with simple controls, so it is a good Christmas game for kids, parents and anyone who loves holiday arcade games. Read the <a href="{{ "how-to-play/" | relURL }}">how to play guide</a> for controls and tips.</p>
+</section>
+
 <section id="play" class="wrap">
   <h2 class="center">Every house is a little adventure in four parts</h2>
   <div class="modes">
     {{ range $i, $m := hugo.Data.modes }}
     <article class="mode">
       <a href="{{ (printf "images/%s" $m.image) | relURL }}" data-zoom data-alt="{{ $m.alt }}">
-        <img src="{{ (printf "images/%s" $m.image) | relURL }}" alt="{{ $m.alt }}" width="1280" height="720" loading="lazy">
+        <img src="{{ (printf "images/%s" $m.image) | relURL }}" alt="{{ $m.alt }}" width="1280" height="720" loading="lazy" decoding="async">
       </a>
       <div>
         <h3><span class="num">{{ add $i 1 }}</span> {{ $m.name }}</h3>
@@ -45,8 +52,8 @@
 </section>
 
 <section class="wrap split">
-  <a href="{{ "images/shot-level-map.jpg" | relURL }}" data-zoom data-alt="The level map with 20 streets">
-    <img src="{{ "images/shot-level-map.jpg" | relURL }}" alt="The level map with 20 streets" width="1280" height="720" loading="lazy">
+  <a href="{{ "images/shot-level-map.webp" | relURL }}" data-zoom data-alt="The level map with 20 streets">
+    <img src="{{ "images/shot-level-map.webp" | relURL }}" alt="The level map with 20 streets" width="1280" height="720" loading="lazy" decoding="async">
   </a>
   <div>
     <h2>20 streets around the world</h2>
@@ -61,8 +68,8 @@
     <p>Spend the golden bells you collect on upgrades: more hearts, a magnet that pulls gifts to the sleigh, a bigger sack and a shield that takes a hit for you.</p>
     <p>Every bell you pick up is yours to keep, and you only spend it when you buy something.</p>
   </div>
-  <a href="{{ "images/shot-workshop.jpg" | relURL }}" data-zoom data-alt="Santa's Workshop upgrades">
-    <img src="{{ "images/shot-workshop.jpg" | relURL }}" alt="Santa's Workshop upgrades" width="1280" height="720" loading="lazy">
+  <a href="{{ "images/shot-workshop.webp" | relURL }}" data-zoom data-alt="Santa's Workshop upgrades">
+    <img src="{{ "images/shot-workshop.webp" | relURL }}" alt="Santa's Workshop upgrades" width="1280" height="720" loading="lazy" decoding="async">
   </a>
 </section>
 
@@ -71,16 +78,16 @@
     <h2 class="center">Screenshots</h2>
     <div class="gallery">
       {{ $shots := slice
-        (dict "f" "shot-main-menu.jpg" "a" "The main menu")
-        (dict "f" "shot-sleigh-flight.jpg" "a" "Flying the sleigh over the rooftops")
-        (dict "f" "shot-rooftop-run.jpg" "a" "Racing across the roof to the chimney")
-        (dict "f" "shot-chimney-climb.jpg" "a" "Climbing down the chimney")
-        (dict "f" "shot-sneak-in-room.jpg" "a" "Sneaking past the sleeping child")
-        (dict "f" "shot-level-map.jpg" "a" "The level map")
-        (dict "f" "shot-workshop.jpg" "a" "Santa's Workshop") }}
+        (dict "f" "shot-main-menu.webp" "a" "The main menu")
+        (dict "f" "shot-sleigh-flight.webp" "a" "Flying the sleigh over the rooftops")
+        (dict "f" "shot-rooftop-run.webp" "a" "Racing across the roof to the chimney")
+        (dict "f" "shot-chimney-climb.webp" "a" "Climbing down the chimney")
+        (dict "f" "shot-sneak-in-room.webp" "a" "Sneaking past the sleeping child")
+        (dict "f" "shot-level-map.webp" "a" "The level map")
+        (dict "f" "shot-workshop.webp" "a" "Santa's Workshop") }}
       {{ range $shots }}
       <a href="{{ (printf "images/%s" .f) | relURL }}" data-zoom data-alt="{{ .a }}">
-        <img src="{{ (printf "images/%s" .f) | relURL }}" alt="{{ .a }}" width="1280" height="720" loading="lazy">
+        <img src="{{ (printf "images/%s" .f) | relURL }}" alt="{{ .a }}" width="1280" height="720" loading="lazy" decoding="async">
       </a>
       {{ end }}
     </div>
@@ -96,7 +103,19 @@
     <li><strong>Parental gate.</strong> The only link that leaves the game, the privacy policy, sits behind a grown-up question.</li>
     <li><strong>Works offline.</strong> Everything but the ads runs without an internet connection.</li>
   </ul>
-  <p class="center">Read the full <a href="{{ "privacy/" | relURL }}">privacy policy</a>.</p>
+  <p class="center">Read the full <a href="{{ "privacy/" | relURL }}">privacy policy</a> or the <a href="{{ "how-to-play/" | relURL }}">how to play guide</a>.</p>
+</section>
+
+<section id="faq" class="wrap narrow">
+  <h2 class="center">Frequently asked questions</h2>
+  <div class="faq">
+    {{ range hugo.Data.faq }}
+    <details>
+      <summary>{{ .q }}</summary>
+      <p>{{ .a }}</p>
+    </details>
+    {{ end }}
+  </div>
 </section>
 
 <section class="cta band">

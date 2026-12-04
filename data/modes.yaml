@@ -1,16 +1,16 @@
 - name: Fly
-  image: shot-sleigh-flight.jpg
-  alt: Santa's sleigh flying over snowy rooftops
+  image: shot-sleigh-flight.webp
+  alt: Fly the sleigh over snowy Paris rooftops collecting gifts and golden bells
   text: Steer the sleigh over the snowy rooftops. Scoop up gifts and golden bells, dodge spiked balls and crows, and drop in when a house has stockings to fill.
 - name: Run
-  image: shot-rooftop-run.jpg
-  alt: Santa running across a snowy roof toward a chimney
+  image: shot-rooftop-run.webp
+  alt: Santa running across a snowy roof toward the chimney past a cat
   text: Hop onto the roof and race to the chimney. Watch out for the cat, jump over crates and steer clear of the spinning weather vane.
 - name: Climb
-  image: shot-chimney-climb.jpg
-  alt: Santa sliding down a rope inside a chimney
+  image: shot-chimney-climb.webp
+  alt: Santa sliding down a rope inside a brick chimney past a spinning brush
   text: Slide down the rope inside the chimney past sweeping brushes, falling bricks, soot clouds and spiders. Use the dash to squeeze through tight spots.
 - name: Sneak
-  image: shot-sneak-in-room.jpg
-  alt: Santa tiptoeing past a sleeping child toward the stockings
+  image: shot-sneak-in-room.webp
+  alt: Santa tiptoeing through a bedroom past a sleeping child to fill the Christmas stockings
   text: Tiptoe across the creaky floor and slip a gift into every stocking. When the child stirs, freeze! Then nibble the milk and cookies and zip back up the fireplace.
